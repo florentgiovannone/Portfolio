@@ -6,31 +6,30 @@ function Experiences() {
       <div className="wrap">
         <div className="section-head">
           <p className="eyebrow">Experience</p>
-          <h2>From the floor of a restaurant to the rollout of software.</h2>
+          <h2>Experience.</h2>
+          <p>Deployment into live operations.</p>
         </div>
 
         <ol className="timeline">
           {experience.map((role) => (
             <li key={`${role.org}-${role.period}`} className="timeline-item">
-              <div className="timeline-meta">
-                <p>{role.period}</p>
-                <span>{role.place}</span>
-              </div>
-              <div className="timeline-body">
-                <h3>{role.title}</h3>
-                <p className="timeline-org">{role.org}</p>
-                <p>{role.summary}</p>
-                <ul>
+              <p className="timeline-period">{role.period}</p>
+              <p className="timeline-place">{role.place}</p>
+              <h3>{role.title}</h3>
+              <p className="timeline-org">{role.org}</p>
+              <p>{role.summary}</p>
+              {role.points.length > 0 ? (
+                <ul className="timeline-points">
                   {role.points.map((point) => (
                     <li key={point}>{point}</li>
                   ))}
                 </ul>
-                <ul className="chip-row">
-                  {role.stack.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
+              ) : null}
+              <ul className="chip-row">
+                {role.stack.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
             </li>
           ))}
         </ol>

@@ -1,106 +1,188 @@
-import projectOne from "../assets/images/project_1.png";
-import projectTwo from "../assets/images/project_2.png";
-import projectThree from "../assets/images/project_3.png";
-import projectFour from "../assets/images/project_4.png";
-import chezFlo from "../assets/images/chez_flo.png";
+import chezFlo800 from "../assets/images/opt/chez-flo-800.webp";
+import chezFlo1400 from "../assets/images/opt/chez-flo-1400.webp";
+import chezFloJpg from "../assets/images/opt/chez-flo-800.jpg";
+import codestream800 from "../assets/images/opt/codestream-800.webp";
+import codestream1400 from "../assets/images/opt/codestream-1400.webp";
+import codestreamJpg from "../assets/images/opt/codestream-800.jpg";
+import rouge800 from "../assets/images/opt/rouge-800.webp";
+import rouge1400 from "../assets/images/opt/rouge-1400.webp";
+import rougeJpg from "../assets/images/opt/rouge-800.jpg";
+import got800 from "../assets/images/opt/got-800.webp";
+import got1400 from "../assets/images/opt/got-1400.webp";
+import gotJpg from "../assets/images/opt/got-800.jpg";
+import starWars800 from "../assets/images/opt/star-wars-800.webp";
+import starWars1400 from "../assets/images/opt/star-wars-1400.webp";
+import starWarsJpg from "../assets/images/opt/star-wars-800.jpg";
+
+export type ProjectImage = {
+  webp800: string;
+  webp1400: string;
+  fallback: string;
+  width: number;
+  height: number;
+  alt: string;
+};
 
 export const profile = {
   name: "Florent Giovannone",
-  shortName: "Flo",
-  location: "London, UK",
-  email: "giovannoneflorent@gmail.com",
+  title: "Software Engineer — Backend & Deployment",
+  currentRole: "Head of Deployment",
+  company: "A Bet A Technology",
+  location: "London",
+  workPattern: "Hybrid",
+  languages: "English, French (native), Spanish",
   github: "https://github.com/florentgiovannone",
   linkedin: "https://www.linkedin.com/in/florent-giovannone/",
-  role: "Software Engineer · Head of IT Deployment",
-  company: "A Bet A Technology",
+  liveUrl: "https://florentgiovannone.com/",
+  cvPath: "/cv.pdf",
 };
 
 export const navItems = [
   { href: "#about", label: "About" },
   { href: "#work", label: "Work" },
   { href: "#experience", label: "Experience" },
+  { href: "#skills", label: "Skills" },
   { href: "#contact", label: "Contact" },
 ];
 
-export const highlights = [
-  { value: "2025 — now", label: "Head of IT Deployment" },
-  { value: "EN / FR / ES", label: "Customer conversations" },
-  { value: "Python · SQL", label: "Full-stack delivery" },
-  { value: "London", label: "Hybrid, client-facing" },
+export const pipelineStages = [
+  { id: "build", label: "Build" },
+  { id: "test", label: "Test" },
+  { id: "deploy", label: "Deploy" },
+  { id: "live", label: "Live in venue" },
 ];
 
-export const capabilities = [
+export const ssbtBlocks = [
   {
-    kicker: "01",
-    title: "Deploy with customers",
-    body: "I lead end-to-end rollouts across platforms, working with internal teams and external clients until the software is live, stable, and usable in the real operation.",
+    id: "auth",
+    title: "Authentication",
+    line: "SSO/OAuth for the people who sign in on the terminal.",
   },
   {
-    kicker: "02",
-    title: "Translate the problem",
-    body: "Product ownership taught me to turn messy requirements into a clear scope. Years in hospitality taught me to do that in the room, with the stakeholder, not after the fact.",
+    id: "demo",
+    title: "Demo mode",
+    line: "A hardware-independent mode that simulates kiosk peripherals.",
   },
   {
-    kicker: "03",
-    title: "Build the system",
-    body: "I ship full-stack products in Python, React, TypeScript, and Nuxt, with SQL and NoSQL stores behind them. The work is practical: APIs, data models, interfaces, and the path to production.",
+    id: "rollout",
+    title: "Rollout",
+    line: "Internal builds and releases, then deployment into live venues.",
   },
+  {
+    id: "support",
+    title: "Support",
+    line: "Training and support for operators and internal teams.",
+  },
+];
+
+export const figures = [
+  { value: "15", label: "years operations" },
+  { value: "3", label: "languages" },
+  { value: "40", label: "teams of 40" },
+  { value: "1", label: "production platform" },
 ];
 
 export const skillGroups = [
   {
-    title: "Engineering",
-    items: ["Python", "TypeScript", "JavaScript", "React", "Nuxt", "Flask", "Node / Express"],
+    title: "Backend",
+    items: ["Python", "Flask", "Django", "Node", "Express", "REST APIs", "OAuth/SSO"],
   },
   {
-    title: "Data & platforms",
-    items: ["PostgreSQL", "SQLAlchemy", "Couchbase", "MongoDB", "REST APIs", "Git / GitHub"],
+    title: "Frontend",
+    items: ["React", "TypeScript", "JavaScript", "Next.js", "Nuxt"],
   },
   {
-    title: "AI tools",
-    items: ["Cursor", "GitHub Copilot", "ChatGPT", "Claude", "Prompt design", "LLM APIs"],
+    title: "Data",
+    items: ["PostgreSQL", "MongoDB", "Couchbase"],
   },
   {
     title: "Delivery",
-    items: ["Deployments", "Product ownership", "Client stakeholders", "Requirements", "QA collaboration", "Pytest / Jest"],
+    items: ["Docker", "AWS", "Cloudflare", "GitHub Actions", "Pytest", "Jest"],
   },
 ];
 
 export const featuredProjects = [
   {
+    title: "Self-service terminal platform",
+    meta: "Production · Android kiosk · Live venues",
+    problem:
+      "Venues needed a self-service terminal that could be built, released, and kept running in live operations.",
+    built:
+      "I work on the deployment pipeline and rollouts, internal builds and releases, SSO/OAuth authentication, a demo mode that simulates hardware peripherals, and training and support for the teams who run the terminals.",
+    outcome: "The application is deployed into live venues.",
+    stack: ["Android", "Python", "AWS", "Cloudflare", "Docker", "GitHub Actions"],
+    image: null as ProjectImage | null,
+    links: [] as { label: string; href: string }[],
+  },
+  {
     title: "Chez Flo",
-    meta: "Solo · 1 month · Client-style product",
-    summary:
-      "A restaurant site with a content workflow non-technical staff can actually run. React and TypeScript on the front, Flask, SQLAlchemy, and PostgreSQL on the back, so menus, specials, and images can change without an engineer in the loop.",
+    meta: "Solo · Restaurant content platform",
+    problem:
+      "A restaurant site is only useful if staff can update menus, specials, and images without waiting on an engineer.",
+    built:
+      "I built a React and TypeScript frontend and a Flask, SQLAlchemy, and PostgreSQL backend with authenticated content updates.",
+    outcome: "Staff can change the public site from an admin flow.",
     stack: ["React", "TypeScript", "Flask", "PostgreSQL", "Tailwind"],
-    image: chezFlo,
+    image: {
+      webp800: chezFlo800,
+      webp1400: chezFlo1400,
+      fallback: chezFloJpg,
+      width: 800,
+      height: 404,
+      alt: "Chez Flo restaurant website screenshot",
+    },
     links: [
       { label: "Frontend", href: "https://github.com/florentgiovannone/CHEZ_FLO_FE" },
       { label: "Backend", href: "https://github.com/florentgiovannone/CHEZ_FLO_BE" },
     ],
   },
+];
+
+export const bootcampProjects = [
   {
     title: "Codestream",
-    meta: "Solo · 9 days · Full-stack product",
-    summary:
-      "A social product for engineers, built to prove I could own the whole stack: React interface, Flask API, SQLAlchemy models, and a PostgreSQL database. Auth, profiles, and a feed — the unglamorous pieces a real product needs.",
+    meta: "General Assembly · Solo · Full-stack product",
+    problem:
+      "A social product needs an interface, an API, a data model, and authentication working together.",
+    built:
+      "I built a React frontend and a Flask API on PostgreSQL with SQLAlchemy, including accounts, profiles, and a feed.",
+    outcome: "The app is deployed and the source is public.",
     stack: ["React", "Python", "Flask", "SQLAlchemy", "PostgreSQL"],
-    image: projectFour,
+    image: {
+      webp800: codestream800,
+      webp1400: codestream1400,
+      fallback: codestreamJpg,
+      width: 800,
+      height: 458,
+      alt: "Codestream application screenshot",
+    },
     links: [
       { label: "Live", href: "https://codestreamsocialmedia.netlify.app/" },
-      { label: "Code", href: "https://github.com/florentgiovannone/SEB-Project-4-front-end" },
+      { label: "Frontend", href: "https://github.com/florentgiovannone/SEB-Project-4-front-end" },
+      { label: "Backend", href: "https://github.com/florentgiovannone/SEB-Project-4-back-end" },
     ],
   },
   {
     title: "Rouge",
-    meta: "Pair · 5 days · API and accounts",
-    summary:
-      "A wine-cellar builder with accounts, permissions, and a custom API. I owned the cellar logic, user discovery, and the product design — the same shape of work as a customer-facing tool: data, access, and a usable interface.",
+    meta: "General Assembly · Pair · API and accounts",
+    problem:
+      "The product needed accounts, permissions, and a custom API behind a usable wine-cellar interface.",
+    built:
+      "I owned the cellar logic, user discovery, and the product design. The stack was React, Express, MongoDB, and Mongoose.",
+    outcome: "Users can create an account, manage a cellar, and view other users’ collections.",
     stack: ["React", "Express", "MongoDB", "Mongoose"],
-    image: projectThree,
+    image: {
+      webp800: rouge800,
+      webp1400: rouge1400,
+      fallback: rougeJpg,
+      width: 800,
+      height: 453,
+      alt: "Rouge wine cellar application screenshot",
+    },
     links: [
       { label: "Live", href: "https://rouge-wines.netlify.app/" },
-      { label: "Code", href: "https://github.com/florentgiovannone/SEB-Project-3-front-end" },
+      { label: "Frontend", href: "https://github.com/florentgiovannone/SEB-Project-3-front-end" },
+      { label: "Backend", href: "https://github.com/florentgiovannone/SEB-Project-3-back-end" },
     ],
   },
 ];
@@ -108,86 +190,56 @@ export const featuredProjects = [
 export const earlierProjects = [
   {
     title: "Game of Thrones explorer",
-    meta: "Pair · React · Public API",
-    image: projectTwo,
+    meta: "General Assembly · Pair · React · Public API",
     href: "https://majestic-pegasus-01f742.netlify.app/",
+    image: {
+      webp800: got800,
+      webp1400: got1400,
+      fallback: gotJpg,
+      width: 800,
+      height: 452,
+      alt: "Game of Thrones explorer screenshot",
+    },
   },
   {
     title: "Star Wars Invaders",
-    meta: "Solo · Vanilla JavaScript",
-    image: projectOne,
+    meta: "General Assembly · Solo · Vanilla JavaScript",
     href: "https://starwarsinvaqder.netlify.app/",
+    image: {
+      webp800: starWars800,
+      webp1400: starWars1400,
+      fallback: starWarsJpg,
+      width: 800,
+      height: 456,
+      alt: "Star Wars Invaders game screenshot",
+    },
   },
 ];
 
 export const experience = [
   {
-    period: "Jan 2025 — Present",
+    period: "Feb 2025 — Present",
     place: "Hybrid · London",
-    title: "Software Engineer, Product Owner, Head of IT Deployment",
+    title: "Head of Deployment",
     org: "A Bet A Technology",
     summary:
-      "I sit across engineering, product, and rollout. The job is to get software into customers’ hands: define what matters, build it, and stay with the deployment until it works.",
+      "I deploy production software into live venues and keep the release path working for internal teams and operators.",
     points: [
-      "Lead end-to-end deployment of software across platforms for internal teams and external clients.",
-      "Own product decisions: requirements, prioritisation, and alignment with commercial goals.",
-      "Work with development, QA, integration, and client stakeholders to ship on time and to spec.",
-      "Build in Python, React, TypeScript, and Nuxt, with Couchbase on the data side.",
+      "Run rollouts into live venues and stay with the release until it is operating.",
+      "Own internal builds and releases, including the path from build to deployment.",
+      "Turn requirements into a release plan and keep the work aligned with operations.",
+      "Train and support the people who use the software after it is live.",
+      "Build the website frontend and a backend database used by the product.",
     ],
-    stack: ["Python", "React", "TypeScript", "Nuxt", "Couchbase"],
+    stack: ["Python", "TypeScript", "PostgreSQL", "AWS", "Docker"],
   },
   {
     period: "Jan 2024 — Apr 2024",
     place: "Remote",
     title: "Software Engineering Immersive",
     org: "General Assembly",
-    summary:
-      "A 12-week full-stack programme: daily stand-ups, pair programming, and shipped projects across SQL and NoSQL stacks.",
-    points: [
-      "Frontend: React, TypeScript, JavaScript.",
-      "Backend: Python, Flask, PostgreSQL, Node, Express, MongoDB.",
-      "Version control, testing, and deployment as a default, not an afterthought.",
-    ],
-    stack: ["React", "Python", "PostgreSQL", "Express"],
-  },
-  {
-    period: "Aug 2022 — Jan 2024",
-    place: "On-site · London",
-    title: "Restaurant Fine Dining Manager",
-    org: "ISS",
-    summary:
-      "Ran a fine-dining operation with a 20-person team, a live P&L, and constant coordination across departments.",
-    points: [
-      "Owned opex and capex, and worked the P&L with the GM.",
-      "Partnered with marketing and PR on growth, then delivered the experience on the floor.",
-      "Coordinated engineering, kitchen, and procurement so service stayed reliable.",
-    ],
-    stack: ["Stakeholder management", "P&L", "Team leadership"],
-  },
-  {
-    period: "Jun 2021 — Aug 2022",
-    place: "On-site · London",
-    title: "Pre-opening General Manager",
-    org: "Antillean",
-    summary:
-      "Opened a restaurant from a blank site: compliance, hiring, training, and the operating system the team would run on.",
-    points: [
-      "Trained 18 people and set health, safety, and HR foundations before opening.",
-      "Built the commercial plan with the F&B lead so the department could trade sustainably.",
-    ],
-    stack: ["Operations", "Training", "Compliance"],
-  },
-  {
-    period: "Jan 2019 — Jun 2021",
-    place: "On-site · London",
-    title: "Restaurant General Manager",
-    org: "Fortnum & Mason at the Royal Exchange",
-    summary:
-      "Led a 40-person team in a high-visibility London site, with events, reporting, and a P&L that had to hold.",
-    points: [
-      "Managed service, people, and commercial performance for a flagship location.",
-      "Wrote event reports from sales data so the next decision was based on evidence.",
-    ],
-    stack: ["Leadership", "Reporting", "Client experience"],
+    summary: "A 12-week full-stack programme covering React, Python, PostgreSQL, and deployment.",
+    points: [],
+    stack: ["React", "Python", "PostgreSQL"],
   },
 ];

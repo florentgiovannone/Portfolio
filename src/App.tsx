@@ -1,6 +1,8 @@
 import NavBar from "./components/NavBar";
 import Hero from "./components/Hero";
-import AboutMe from "./components/AboutMe";
+import PipelineSection from "./components/PipelineSection";
+import SsbtShowcase from "./components/SsbtShowcase";
+import Numbers from "./components/Numbers";
 import Skills from "./components/Skills";
 import Projects from "./components/Projects";
 import Experiences from "./components/Experiences";
@@ -15,10 +17,12 @@ function App() {
       <NavBar />
       <main id="main">
         <Hero />
-        <AboutMe />
-        <Skills />
+        <PipelineSection />
+        <SsbtShowcase />
+        <Numbers />
         <Projects />
         <Experiences />
+        <Skills />
         <Footer />
       </main>
     </>
