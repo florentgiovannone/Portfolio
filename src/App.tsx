@@ -1,14 +1,17 @@
 import NavBar from "./components/NavBar";
 import Hero from "./components/Hero";
-import PipelineSection from "./components/PipelineSection";
-import SsbtShowcase from "./components/SsbtShowcase";
-import Numbers from "./components/Numbers";
-import Skills from "./components/Skills";
 import Projects from "./components/Projects";
+import Approach from "./components/Approach";
+import Numbers from "./components/Numbers";
 import Experiences from "./components/Experiences";
+import BeforeSoftware from "./components/BeforeSoftware";
+import Skills from "./components/Skills";
 import Footer from "./components/Footer";
+import { useScrollLight } from "./hooks/useScrollLight";
 
 function App() {
+  useScrollLight();
+
   return (
     <>
       <a className="skip-link" href="#main">
@@ -17,11 +20,11 @@ function App() {
       <NavBar />
       <main id="main">
         <Hero />
-        <PipelineSection />
-        <SsbtShowcase />
-        <Numbers />
         <Projects />
+        <Approach />
+        <Numbers />
         <Experiences />
+        <BeforeSoftware />
         <Skills />
         <Footer />
       </main>

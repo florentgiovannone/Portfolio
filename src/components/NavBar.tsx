@@ -20,6 +20,16 @@ function NavBar() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const onChange = () => {
+      if (desktop.matches) setOpen(false);
+    };
+
+    desktop.addEventListener("change", onChange);
+    return () => desktop.removeEventListener("change", onChange);
+  }, []);
+
   return (
     <header className="site-header">
       <div className="wrap header-inner">
@@ -36,20 +46,19 @@ function NavBar() {
         >
           {open ? "Close" : "Menu"}
         </button>
-      </div>
 
-      <nav
-        id="site-nav"
-        className={open ? "site-nav is-open" : "site-nav"}
-        aria-label="Primary"
-        hidden={!open}
-      >
-        {navItems.map((item) => (
-          <a key={item.href} href={item.href} onClick={() => setOpen(false)}>
-            {item.label}
-          </a>
-        ))}
-      </nav>
+        <nav
+          id="site-nav"
+          className={open ? "site-nav is-open" : "site-nav"}
+          aria-label="Primary"
+        >
+          {navItems.map((item) => (
+            <a key={item.href} href={item.href} onClick={() => setOpen(false)}>
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      </div>
     </header>
   );
 }

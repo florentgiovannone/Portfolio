@@ -25,12 +25,13 @@ export type ProjectImage = {
 
 export const profile = {
   name: "Florent Giovannone",
-  title: "Software Engineer — Backend & Deployment",
+  title: "Software Engineer, Backend & Deployment",
   currentRole: "Head of Deployment",
   company: "A Bet A Technology",
   location: "London",
   workPattern: "Hybrid",
   languages: "English, French (native), Spanish",
+  languageCodes: "EN/FR/ES",
   github: "https://github.com/florentgiovannone",
   linkedin: "https://www.linkedin.com/in/florent-giovannone/",
   liveUrl: "https://florentgiovannone.com/",
@@ -38,19 +39,23 @@ export const profile = {
 };
 
 export const navItems = [
-  { href: "#about", label: "About" },
   { href: "#work", label: "Work" },
+  { href: "#approach", label: "Approach" },
   { href: "#experience", label: "Experience" },
   { href: "#skills", label: "Skills" },
   { href: "#contact", label: "Contact" },
 ];
 
-export const pipelineStages = [
-  { id: "build", label: "Build" },
-  { id: "test", label: "Test" },
-  { id: "deploy", label: "Deploy" },
-  { id: "live", label: "Live in venue" },
-];
+export const ssbtCaseStudy = {
+  title: "Self-service terminal platform",
+  meta: "Production · Android kiosk · Live venues",
+  problem:
+    "Venues needed a self-service terminal that could be built, released, and kept running in live operations.",
+  built:
+    "I work on SSO/OAuth authentication, a demo mode that simulates hardware, the rollout pipeline, and training and support for operators and internal teams.",
+  outcome: "The application is deployed into live venues.",
+  stack: ["Android", "Python", "AWS", "Cloudflare", "Docker", "GitHub Actions"],
+};
 
 export const ssbtBlocks = [
   {
@@ -70,16 +75,46 @@ export const ssbtBlocks = [
   },
   {
     id: "support",
-    title: "Support",
+    title: "Training & support",
     line: "Training and support for operators and internal teams.",
+  },
+];
+
+export const approachSteps = [
+  {
+    id: "listen",
+    label: "Listen",
+    line: "Start with how venues and operators actually run the floor.",
+  },
+  {
+    id: "build",
+    label: "Build",
+    line: "Ship the backend, APIs, and interface the release needs.",
+  },
+  {
+    id: "deploy",
+    label: "Deploy",
+    line: "Take the build through to a live venue and stay with the rollout.",
+  },
+  {
+    id: "support",
+    label: "Support",
+    line: "Train internal teams and keep the software working after it is live.",
   },
 ];
 
 export const figures = [
   { value: "15", label: "years operations" },
   { value: "3", label: "languages" },
-  { value: "40", label: "teams of 40" },
+  { value: "40", label: "largest team led" },
   { value: "1", label: "production platform" },
+];
+
+export const beforeSoftware = [
+  "Fifteen years in hospitality operations.",
+  "Head Sommelier, with WSET Level 3.",
+  "P&L ownership and team leadership.",
+  "Stakeholder management under pressure, with venues, operators, and internal teams.",
 ];
 
 export const skillGroups = [
@@ -101,27 +136,11 @@ export const skillGroups = [
   },
 ];
 
-export const featuredProjects = [
-  {
-    title: "Self-service terminal platform",
-    meta: "Production · Android kiosk · Live venues",
-    problem:
-      "Venues needed a self-service terminal that could be built, released, and kept running in live operations.",
-    built:
-      "I work on the deployment pipeline and rollouts, internal builds and releases, SSO/OAuth authentication, a demo mode that simulates hardware peripherals, and training and support for the teams who run the terminals.",
-    outcome: "The application is deployed into live venues.",
-    stack: ["Android", "Python", "AWS", "Cloudflare", "Docker", "GitHub Actions"],
-    image: null as ProjectImage | null,
-    links: [] as { label: string; href: string }[],
-  },
+export const showcaseProjects = [
   {
     title: "Chez Flo",
     meta: "Solo · Restaurant content platform",
-    problem:
-      "A restaurant site is only useful if staff can update menus, specials, and images without waiting on an engineer.",
-    built:
-      "I built a React and TypeScript frontend and a Flask, SQLAlchemy, and PostgreSQL backend with authenticated content updates.",
-    outcome: "Staff can change the public site from an admin flow.",
+    outcome: "Staff can update the public site without waiting on an engineer.",
     stack: ["React", "TypeScript", "Flask", "PostgreSQL", "Tailwind"],
     image: {
       webp800: chezFlo800,
@@ -142,11 +161,8 @@ export const bootcampProjects = [
   {
     title: "Codestream",
     meta: "General Assembly · Solo · Full-stack product",
-    problem:
-      "A social product needs an interface, an API, a data model, and authentication working together.",
-    built:
-      "I built a React frontend and a Flask API on PostgreSQL with SQLAlchemy, including accounts, profiles, and a feed.",
-    outcome: "The app is deployed and the source is public.",
+    problem: "A social app needs accounts, profiles, and a feed in one product.",
+    built: "I built a React frontend and a Flask API on PostgreSQL.",
     stack: ["React", "Python", "Flask", "SQLAlchemy", "PostgreSQL"],
     image: {
       webp800: codestream800,
@@ -165,11 +181,8 @@ export const bootcampProjects = [
   {
     title: "Rouge",
     meta: "General Assembly · Pair · API and accounts",
-    problem:
-      "The product needed accounts, permissions, and a custom API behind a usable wine-cellar interface.",
-    built:
-      "I owned the cellar logic, user discovery, and the product design. The stack was React, Express, MongoDB, and Mongoose.",
-    outcome: "Users can create an account, manage a cellar, and view other users’ collections.",
+    problem: "A wine cellar needs accounts, permissions, and a custom API.",
+    built: "I built the cellar logic, user discovery, and product design.",
     stack: ["React", "Express", "MongoDB", "Mongoose"],
     image: {
       webp800: rouge800,

@@ -1,6 +1,6 @@
 # Florent Giovannone — portfolio
 
-Personal site for Florent Giovannone, Software Engineer — Backend & Deployment.
+Personal site for Florent Giovannone, Software Engineer, Backend & Deployment. London.
 
 Live site: [https://florentgiovannone.com/](https://florentgiovannone.com/)
 
@@ -28,4 +28,4 @@ npm run preview
 
 ## CV
 
-A public CV file is not in this repository yet. Add `public/cv.pdf` so the Download CV button can serve it.
+A public CV file is not in this repository yet. Add `public/cv.pdf` and the Download CV button will appear. Until that file exists, the button stays hidden.

@@ -1,97 +1,103 @@
-import {
-  bootcampProjects,
-  earlierProjects,
-  featuredProjects,
-  type ProjectImage as ProjectImageType,
-} from "../data/site";
+import { bootcampProjects, earlierProjects, showcaseProjects } from "../data/site";
 import ProjectImage from "./ProjectImage";
-
-type CaseStudy = {
-  title: string;
-  meta: string;
-  problem: string;
-  built: string;
-  outcome: string;
-  stack: string[];
-  image: ProjectImageType | null;
-  links: { label: string; href: string }[];
-};
-
-function ProjectCard({ project }: { project: CaseStudy }) {
-  return (
-    <article className="project">
-      {project.image ? (
-        <div className="project-media">
-          <ProjectImage image={project.image} />
-        </div>
-      ) : null}
-      <div className="project-copy">
-        <p className="eyebrow">{project.meta}</p>
-        <h3>{project.title}</h3>
-        <dl className="case-study">
-          <div>
-            <dt>Problem</dt>
-            <dd>{project.problem}</dd>
-          </div>
-          <div>
-            <dt>What I built</dt>
-            <dd>{project.built}</dd>
-          </div>
-          <div>
-            <dt>Stack</dt>
-            <dd>
-              <ul className="chip-row">
-                {project.stack.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </dd>
-          </div>
-          <div>
-            <dt>Outcome</dt>
-            <dd>{project.outcome}</dd>
-          </div>
-        </dl>
-        {project.links.length > 0 ? (
-          <div className="project-links">
-            {project.links.map((link) => (
-              <a key={link.href} href={link.href} target="_blank" rel="noreferrer">
-                {link.label}
-              </a>
-            ))}
-          </div>
-        ) : null}
-      </div>
-    </article>
-  );
-}
+import Reveal from "./Reveal";
+import SsbtShowcase from "./SsbtShowcase";
 
 function Projects() {
   return (
-    <section className="section" id="work">
-      <div className="wrap">
-        <div className="section-head">
-          <p className="eyebrow">Selected work</p>
-          <h2>Selected work.</h2>
-          <p>Production work, then an independent project.</p>
-        </div>
-
-        <div className="project-list">
-          {featuredProjects.map((project) => (
-            <ProjectCard key={project.title} project={project} />
-          ))}
-        </div>
-
-        <div className="bootcamp">
+    <>
+      <section className="section" id="work">
+        <div className="wrap">
           <div className="section-head">
-            <p className="eyebrow">Bootcamp</p>
-            <h3 className="bootcamp-heading">General Assembly.</h3>
-            <p>Projects from the Software Engineering Immersive.</p>
+            <p className="eyebrow">Selected work</p>
+            <h2>Selected work.</h2>
+            <p>Production platform and independent work.</p>
           </div>
 
+          <SsbtShowcase />
+
           <div className="project-list">
+            {showcaseProjects.map((project) => (
+              <Reveal key={project.title}>
+                <article className="project">
+                  <div className="project-media">
+                    <ProjectImage image={project.image} />
+                  </div>
+                  <div className="project-copy">
+                    <p className="eyebrow">{project.meta}</p>
+                    <h3>{project.title}</h3>
+                    <p>{project.outcome}</p>
+                    <ul className="chip-row">
+                      {project.stack.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                    <div className="project-links">
+                      {project.links.map((link) => (
+                        <a key={link.href} href={link.href} target="_blank" rel="noreferrer">
+                          {link.label}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section bootcamp" id="bootcamp">
+        <div className="wrap">
+          <div className="section-head">
+            <p className="eyebrow">Bootcamp projects</p>
+            <h2>Bootcamp projects.</h2>
+            <p>General Assembly, Jan–Apr 2024</p>
+          </div>
+
+          <div className="bootcamp-list">
             {bootcampProjects.map((project) => (
-              <ProjectCard key={project.title} project={project} />
+              <Reveal key={project.title}>
+                <article className="bootcamp-card">
+                  <div className="bootcamp-media">
+                    <ProjectImage
+                      image={project.image}
+                      sizes="(min-width: 1024px) 480px, calc(100vw - 40px)"
+                    />
+                  </div>
+                  <div className="bootcamp-copy">
+                    <p className="eyebrow">{project.meta}</p>
+                    <h3>{project.title}</h3>
+                    <dl className="case-study">
+                      <div>
+                        <dt>Problem</dt>
+                        <dd>{project.problem}</dd>
+                      </div>
+                      <div>
+                        <dt>What I built</dt>
+                        <dd>{project.built}</dd>
+                      </div>
+                      <div>
+                        <dt>Stack</dt>
+                        <dd>
+                          <ul className="chip-row">
+                            {project.stack.map((item) => (
+                              <li key={item}>{item}</li>
+                            ))}
+                          </ul>
+                        </dd>
+                      </div>
+                    </dl>
+                    <div className="project-links">
+                      {project.links.map((link) => (
+                        <a key={link.href} href={link.href} target="_blank" rel="noreferrer">
+                          {link.label}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                </article>
+              </Reveal>
             ))}
           </div>
 
@@ -106,7 +112,7 @@ function Projects() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  <ProjectImage image={project.image} />
+                  <ProjectImage image={project.image} sizes="96px" />
                   <div>
                     <h4>{project.title}</h4>
                     <p>{project.meta}</p>
@@ -116,8 +122,8 @@ function Projects() {
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }
 

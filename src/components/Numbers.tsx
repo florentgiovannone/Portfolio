@@ -3,12 +3,12 @@ import Reveal from "./Reveal";
 
 function Numbers() {
   return (
-    <section className="section showcase numbers" id="numbers">
+    <section className="section numbers" id="numbers">
       <div className="wrap">
         <div className="section-head">
-          <p className="eyebrow">Background</p>
-          <h2>Operations, then software.</h2>
-          <p>Fifteen years in hospitality, then production deployment.</p>
+          <p className="eyebrow">Numbers</p>
+          <h2>The work in figures.</h2>
+          <p>Operations first, then one production platform.</p>
         </div>
         <div className="figure-list">
           {figures.map((figure) => (

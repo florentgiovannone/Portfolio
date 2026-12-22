@@ -12,7 +12,7 @@ export function useReveal<T extends HTMLElement>() {
     if (!node || visible) return undefined;
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (reduceMotion.matches) {
+    if (reduceMotion.matches || !("IntersectionObserver" in window)) {
       setVisible(true);
       return undefined;
     }

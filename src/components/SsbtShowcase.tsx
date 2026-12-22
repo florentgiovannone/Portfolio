@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ssbtBlocks } from "../data/site";
+import { ssbtBlocks, ssbtCaseStudy } from "../data/site";
 import { useReveal } from "../hooks/useReveal";
 
 function KioskDiagram({ active }: { active: string }) {
@@ -56,7 +56,7 @@ function SsbtBlock({
         onNode(node);
       }}
     >
-      <h3>{title}</h3>
+      <h4>{title}</h4>
       <p>{line}</p>
     </article>
   );
@@ -94,40 +94,72 @@ function SsbtShowcase() {
     });
 
     nodes.forEach((node) => observer.observe(node));
+    window.addEventListener("scroll", pickActive, { passive: true });
+    window.addEventListener("resize", pickActive);
     pickActive();
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", pickActive);
+      window.removeEventListener("resize", pickActive);
+    };
   }, []);
 
   return (
-    <section className="section showcase ssbt" id="ssbt">
-      <div className="wrap">
-        <div className="section-head">
-          <p className="eyebrow">SSBT</p>
-          <h2>Self-service terminal.</h2>
-          <p>An Android kiosk application deployed into live venues.</p>
+    <article className="lead-project" id="ssbt">
+      <div className="ssbt-layout">
+        <div className="ssbt-diagram">
+          <div className="section-head">
+            <p className="eyebrow">{ssbtCaseStudy.meta}</p>
+            <h3>{ssbtCaseStudy.title}</h3>
+            <p>An Android kiosk application deployed into live venues.</p>
+          </div>
+          <KioskDiagram active={active} />
         </div>
-
-        <div className="ssbt-layout">
-          <div className="ssbt-diagram">
-            <KioskDiagram active={active} />
-          </div>
-          <div className="ssbt-blocks">
-            {ssbtBlocks.map((block, index) => (
-              <SsbtBlock
-                key={block.id}
-                id={block.id}
-                title={block.title}
-                line={block.line}
-                active={active === block.id}
-                onNode={(node) => {
-                  blockRefs.current[index] = node;
-                }}
-              />
-            ))}
-          </div>
+        <div className="ssbt-blocks">
+          {ssbtBlocks.map((block, index) => (
+            <SsbtBlock
+              key={block.id}
+              id={block.id}
+              title={block.title}
+              line={block.line}
+              active={active === block.id}
+              onNode={(node) => {
+                blockRefs.current[index] = node;
+              }}
+            />
+          ))}
         </div>
       </div>
-    </section>
+
+      <div className="lead-case">
+        <p className="eyebrow">{ssbtCaseStudy.meta}</p>
+        <h3>{ssbtCaseStudy.title}</h3>
+        <dl className="case-study">
+          <div>
+            <dt>Problem</dt>
+            <dd>{ssbtCaseStudy.problem}</dd>
+          </div>
+          <div>
+            <dt>What I built</dt>
+            <dd>{ssbtCaseStudy.built}</dd>
+          </div>
+          <div>
+            <dt>Stack</dt>
+            <dd>
+              <ul className="chip-row">
+                {ssbtCaseStudy.stack.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+          <div>
+            <dt>Outcome</dt>
+            <dd>{ssbtCaseStudy.outcome}</dd>
+          </div>
+        </dl>
+      </div>
+    </article>
   );
 }
 
