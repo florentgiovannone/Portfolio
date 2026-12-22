@@ -1,90 +1,65 @@
-import React from 'react';
-import { Col, Row, Image, Container, Figure, Button, Tab, Tabs } from 'react-bootstrap';
-import { Slide, Fade } from "react-awesome-reveal";
-import Flo from "../assets/images/Flo.jpeg"
-function AboutMe() {
-    return <>
-        <span className='anchor' id='aboutMe'></span>
-        <Container fluid className='about'>
-            <Slide direction='up' triggerOnce>
-                <h3 className='text-center p-3'>About Me</h3>
-                <Row>
+import { capabilities } from "../data/site";
 
-                    <Tabs
-                        defaultActiveKey="Profile"
-                        id="justify-tab-example"
-                        className=" tabs mb-3"
-                        fill justify
-                    >
-                        <Tab className="tab" eventKey="Profile" title="Profile">
-                            <Row className="align-items-center">
-                                <Col
-                                    xs={12} md={5}
-                                    className="d-flex justify-content-center mb-4 mb-md-0 order-2 order-md-1"
-                                >
-                                    <Image
-                                        className="img-fluid"
-                                        roundedCircle={true}
-                                        src={Flo}
-                                        alt="Profile Picture"
-                                        style={{ maxWidth: '300px' }}
-                                    />
-                                </Col>
-                                <Col
-                                    xs={12} md={7}
-                                    className="d-flex flex-column justify-content-start order-1 order-md-2"
-                                >
-                                    <p>
-                                        I am a Software engineer with expertise in <strong>Python, React, TypeScript, JavaScript. </strong>
-                                        Proficiency in design tools like <strong>Figma</strong> and experience with both <strong>SQL (PERN)</strong> and <strong>NoSQL (MERN)</strong> technology stacks.
-                                        I also have knowledge in <strong>CSS frameworks such as Bulma, Bootstrap, and Tailwind.</strong>
-                                    </p>
-                                    <p>
-                                        As a recent bootcamp graduate specializing in <strong>React and Python</strong>, I am
-                                        passionate about developing dynamic, user-friendly web applications. My
-                                        expertise lies in building modern, responsive interfaces using React,
-                                        while leveraging Python for backend services and data processing.
-                                    </p>
-                                    <p>
-                                        Through intensive, hands-on training and real-world projects, I have
-                                        developed a deep understanding of full-stack development, working with
-                                        both front-end and back-end technologies. I enjoy solving complex
-                                        problems, writing clean code, and continuously improving my skill set to
-                                        stay current in the ever-evolving tech industry.
-                                    </p>
-                                    <p>
-                                        I am excited to collaborate with forward-thinking teams and contribute to
-                                        innovative projects that deliver impactful solutions.
-                                    </p>
-                                </Col>
-                            </Row>
-                        </Tab>
-                        <Tab className="tab text-center" eventKey="Education" title="Education">
-                            <p>January   - April 2024 - London, UK</p>
-                            <p>General Assembly | Software engineering Bootcamp</p>
-                            <hr className='mb-3' />
-                            <p>July 2019 - London, UK</p>
-                            <p>Wine Spirit Education trust | Level 3</p>
-                            <hr className='mb-3' />
-                            <p>January 2016 - Lima, Peru</p>
-                            <p>Cordon Blue | Master Taster Diploma</p>
-                            <hr className='mb-3' />
-                            <p>October 2016 - Lima, Peru</p>
-                            <p>Master court of sommelier | Intro Level</p>
-                        </Tab>
-                        <Tab className="tab text-center" eventKey="Languages" title="Languages">
-                            <p>🇬🇧 English - (Fluent)</p>
-                            <p>🇫🇷 French - (Native)</p>
-                            <p>🇪🇸 Spanish - (Fluent)</p>
-                        </Tab>
-                        <Tab className="tab text-center" eventKey="Interest" title="Interest">
-                            <p>I love doing and watching sport, particularly football. I like climbing and going to the gym. I’m also starting golfing once a week as a beginner.</p>
-                            <p>Due to my past professional career, I like wine and food in general.</p>
-                        </Tab>
-                    </Tabs>
-                </Row>
-            </Slide>
-        </Container>
-    </>
+function AboutMe() {
+  return (
+    <section className="section" id="about">
+      <div className="wrap">
+        <div className="section-head">
+          <p className="eyebrow">About</p>
+          <h2>An engineer who can sit with the customer and still ship the code.</h2>
+        </div>
+
+        <div className="about-grid">
+          <div className="about-copy">
+            <p>
+              I moved into software after running restaurants in London, including Fortnum &amp;
+              Mason at the Royal Exchange. That work was stakeholder management under pressure:
+              understand the brief, protect the operation, and make the experience hold.
+            </p>
+            <p>
+              At A Bet A Technology I now lead IT deployment, own product decisions, and build in
+              Python, React, TypeScript, and Nuxt. The through-line is the same. Get close to the
+              problem, make the technical path clear, and stay until it is live.
+            </p>
+            <p>
+              That is the shape of forward-deployed and sales engineering work. For data-facing
+              roles, the foundation is practical: Python, SQL, PostgreSQL, and the data models
+              behind products people actually use. I work in English, French, and Spanish.
+            </p>
+          </div>
+
+          <dl className="about-facts">
+            <div>
+              <dt>Now</dt>
+              <dd>Head of IT Deployment at A Bet A Technology</dd>
+            </div>
+            <div>
+              <dt>Focus</dt>
+              <dd>Customer rollouts, product ownership, full-stack delivery</dd>
+            </div>
+            <div>
+              <dt>Education</dt>
+              <dd>General Assembly Software Engineering Immersive, 2024</dd>
+            </div>
+            <div>
+              <dt>Languages</dt>
+              <dd>English, French, Spanish</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div className="capability-grid">
+          {capabilities.map((item) => (
+            <article key={item.title} className="capability">
+              <span>{item.kicker}</span>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }
+
 export default AboutMe;

@@ -1,34 +1,40 @@
-import React from 'react';
-import Container from 'react-bootstrap/Container';
-import Nav from 'react-bootstrap/Nav';
-import Navbar from 'react-bootstrap/Navbar';
-import NavDropdown from 'react-bootstrap/NavDropdown';
-import Logo from '../assets/images/Logo.png'
+import { useState } from "react";
+import { navItems, profile } from "../data/site";
+
 function NavBar() {
-    return (
-        <Navbar expand="lg" variant="danger" sticky="top" className="navy bg-body-primary">
-            <Container>
-                <Navbar.Brand href="#hero">
-                    <img
-                        src={Logo}
-                        width="50"
-                        height="50"
-                        className="d-inline-block align-top"
-                        alt="React Bootstrap logo"
-                    />
-                </Navbar.Brand>
-                <Navbar.Toggle aria-controls="basic-navbar-nav" />
-                <Navbar.Collapse id="basic-navbar-nav">
-                    <Nav className="me-auto">
-                        <Nav.Link className="navy" href="/#aboutMe">About me</Nav.Link>
-                        <Nav.Link className="navy" href="/#skills">Skills</Nav.Link>
-                        <Nav.Link className="navy" href="/#projects">Projects</Nav.Link>
-                        <Nav.Link className="navy" href="/#experiences">Experience</Nav.Link>
-                    </Nav>
-                </Navbar.Collapse>
-            </Container>
-        </Navbar>
-    );
+  const [open, setOpen] = useState(false);
+
+  return (
+    <header className="site-header">
+      <div className="wrap header-inner">
+        <a className="brand" href="#top" onClick={() => setOpen(false)}>
+          <span className="brand-mark">FG</span>
+          <span className="brand-name">{profile.name}</span>
+        </a>
+
+        <button
+          className="nav-toggle"
+          type="button"
+          aria-expanded={open}
+          aria-controls="site-nav"
+          onClick={() => setOpen((value) => !value)}
+        >
+          {open ? "Close" : "Menu"}
+        </button>
+
+        <nav id="site-nav" className={open ? "site-nav is-open" : "site-nav"}>
+          {navItems.map((item) => (
+            <a key={item.href} href={item.href} onClick={() => setOpen(false)}>
+              {item.label}
+            </a>
+          ))}
+          <a className="nav-cta" href={`mailto:${profile.email}`} onClick={() => setOpen(false)}>
+            Get in touch
+          </a>
+        </nav>
+      </div>
+    </header>
+  );
 }
 
 export default NavBar;
